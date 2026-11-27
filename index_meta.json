@@ -1,0 +1,37 @@
+{
+  "sources": {
+    "data_preproccessing.pdf": {
+      "hash": "1842dcee02f925a31b0b54ac701bf955ebf10a99",
+      "pages": 3,
+      "chunks": 10,
+      "tables": 0,
+      "figures": 0
+    },
+    "Forward and Backward Propagation.pdf": {
+      "hash": "67d92d9948087a480fd383c2672a0c843df58dba",
+      "pages": 19,
+      "chunks": 12,
+      "tables": 7,
+      "figures": 0
+    },
+    "nlpmodeling2.pdf": {
+      "hash": "b2d1a8dc76ff08f03eb8628cf860cfc635684805",
+      "pages": 6,
+      "chunks": 22,
+      "tables": 0,
+      "figures": 0
+    },
+    "Perceptron and multi-layer perceptron (MLP).pdf": {
+      "hash": "546270fa24e1806ed3520a27be5b3bb43479ce7e",
+      "pages": 222,
+      "chunks": 128,
+      "tables": 14,
+      "figures": 0
+    }
+  },
+  "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "dim": 384,
+  "chunk_size": 800,
+  "overlap": 150,
+  "use_figures": false
+}

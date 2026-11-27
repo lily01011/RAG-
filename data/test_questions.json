@@ -1,0 +1,12 @@
+[
+  {"id": "q1", "type": "factual", "question": "REPLACE: a factual question answered in one passage of your PDF",
+   "gold": [{"source": "your_file.pdf", "pages": [3]}],
+   "reference": "REPLACE: short reference answer (used by the LLM judge)"},
+  {"id": "q2", "type": "table", "question": "REPLACE: a question answered by a table",
+   "gold": [{"source": "your_file.pdf", "pages": [7]}], "reference": "REPLACE"},
+  {"id": "q3", "type": "figure", "question": "REPLACE: what does Figure N show? / which model is best in the chart?",
+   "gold": [{"source": "your_file.pdf", "pages": [5]}], "reference": "REPLACE"},
+  {"id": "q4", "type": "multi", "question": "REPLACE: needs two passages (e.g. compare A and B)",
+   "gold": [{"source": "your_file.pdf", "pages": [3, 9]}], "reference": "REPLACE"},
+  {"id": "q5", "type": "unanswerable", "question": "What is the capital of Australia?", "gold": []}
+]

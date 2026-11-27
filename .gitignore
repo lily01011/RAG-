@@ -1,0 +1,1 @@
+__pycache__/echo *.py[cod]echo .venv/echo venv/echo .envecho .env.*echo !.env.exampleecho results/echo data/pdfs/*echo !data/pdfs/.gitkeepecho data/figures/echo chunks.jsonecho index_meta.jsonecho *.faissecho *.indexecho *.pklecho .DS_Store

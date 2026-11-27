@@ -1,0 +1,1550 @@
+[
+ {
+  "id": "data_preproccessing_c0",
+  "type": "text",
+  "source": "data_preproccessing.pdf",
+  "page_start": 1,
+  "page_end": 1,
+  "section": "1 Dataset Overview",
+  "text": "The dataset is utilized for pneumonia diagnosis prediction in children under five years old. It comprises anonymized clinical indicators including respiratory symptoms, physiological measurements, and imaging-related features. The primary objective is to develop a binary classification model capable of predicting the diagnosis variable. Initial examination of the dataset structure involved analyzing: • Number of features • Data types of variables"
+ },
+ {
+  "id": "data_preproccessing_c1",
+  "type": "text",
+  "source": "data_preproccessing.pdf",
+  "page_start": 1,
+  "page_end": 1,
+  "section": "2 Missing Value Analysis",
+  "text": "Missing values were addressed using a domain-appropriate strategy that respects clinical context: • Categorical symptoms were imputed using an ”Unknown” category to preserve clinical uncertainty • Numerical variables were carefully inspected for missing observations This approach was deliberately chosen to avoid artificial distortion of medical measurements."
+ },
+ {
+  "id": "data_preproccessing_c2",
+  "type": "text",
+  "source": "data_preproccessing.pdf",
+  "page_start": 1,
+  "page_end": 1,
+  "section": "3 Categorical Feature Encoding",
+  "text": "All categorical variables were converted into numerical format using one-hot encoding. This method was selected because it: • Avoids introducing ordinal assumptions between categories • Preserves the independence of categorical states • Is suitable for machine learning classification models Both binary and multi-class medical symptom variables were transformed into indicator variables through this process."
+ },
+ {
+  "id": "data_preproccessing_c3",
+  "type": "text",
+  "source": "data_preproccessing.pdf",
+  "page_start": 1,
+  "page_end": 1,
+  "section": "4 Target Variable Analysis",
+  "text": "The diagnosis variable was analyzed to determine class distribution. Class imbalance was evaluated as a critical consideration, given that medical datasets frequently contain unequal proportions of positive and negative cases. Should imbalance be detected, appropriate techniques such as class weighting or synthetic sampling will be applied during model training."
+ },
+ {
+  "id": "data_preproccessing_c4",
+  "type": "text",
+  "source": "data_preproccessing.pdf",
+  "page_start": 2,
+  "page_end": 2,
+  "section": "5 Statistical Distribution Analysis",
+  "text": "Descriptive statistics were computed for numerical clinical features including: • White blood cell count The following measures were analyzed for each variable: • Mean and median values • Standard deviation • Minimum and maximum ranges This analysis facilitates identification of abnormal physiological values."
+ },
+ {
+  "id": "data_preproccessing_c5",
+  "type": "text",
+  "source": "data_preproccessing.pdf",
+  "page_start": 2,
+  "page_end": 2,
+  "section": "6 Outlier Detection",
+  "text": "Boxplots were employed to visualize potential outliers in clinical variables. Importantly, outliers were not automatically removed unless values were medically implausible, as clinical extremes may carry valuable diagnostic information."
+ },
+ {
+  "id": "data_preproccessing_c6",
+  "type": "text",
+  "source": "data_preproccessing.pdf",
+  "page_start": 2,
+  "page_end": 2,
+  "section": "7 Feature Scaling Preparation",
+  "text": "Given that clinical features operate on different measurement scales, normalization was planned to occur after train-test splitting. Standardization was specifically selected due to its suitability for algorithms sensitive to feature magnitude, such as logistic regression and support vector machines."
+ },
+ {
+  "id": "data_preproccessing_c7",
+  "type": "text",
+  "source": "data_preproccessing.pdf",
+  "page_start": 2,
+  "page_end": 2,
+  "section": "8 Correlation Analysis",
+  "text": "Correlation matrices were generated to examine relationships between clinical indicators and the diagnosis outcome. Highly correlated features were closely examined to understand redundancy patterns and potential multicollinearity issues."
+ },
+ {
+  "id": "data_preproccessing_c8",
+  "type": "text",
+  "source": "data_preproccessing.pdf",
+  "page_start": 2,
+  "page_end": 2,
+  "section": "9 Data Splitting Strategy",
+  "text": "The dataset was partitioned into training and testing subsets using an 80/20 ratio: • Training set: Used for model learning and parameter optimization • Testing set: Used to evaluate model generalization performance on unseen data"
+ },
+ {
+  "id": "data_preproccessing_c9",
+  "type": "text",
+  "source": "data_preproccessing.pdf",
+  "page_start": 3,
+  "page_end": 3,
+  "section": "10 Medical Data Considerations",
+  "text": "Special attention was devoted to ensuring clinical reliability throughout the preprocessing pipeline: • Missing values were not aggressively fabricated • Physiological ranges were carefully inspected • Symptom uncertainty was preserved through appropriate encoding These considerations are paramount for maintaining ethical standards in healthcare machine learning applications."
+ },
+ {
+  "id": "Forward_and_Backward_Propagation_c0",
+  "type": "text",
+  "source": "Forward and Backward Propagation.pdf",
+  "page_start": 2,
+  "page_end": 2,
+  "section": "Forward and backward propagation",
+  "text": "• Forward pass is the processing of the input data samples on the neural network from the first layer to the last. • At the end of the forward pass, the loss function is used to compute the distance between the predicted values by the DL model and the actual target values. • The values resulting from computations performed on each data sample during a training epoch are commonly averaged. • In this sense, a loss value is obtained that measures how well the model works. • Backpropagation is the process of updating parameters by using typically gradient computations from the output layer to the previous layers."
+ },
+ {
+  "id": "Forward_and_Backward_Propagation_c1",
+  "type": "text",
+  "source": "Forward and Backward Propagation.pdf",
+  "page_start": 6,
+  "page_end": 6,
+  "section": "Definition",
+  "text": "Backward propagation is the algorithm used to compute gradients of the loss with respect to each parameter (weights and biases). Function: An optimization algorithm that trains the network by calculating gradients of a loss function. Method: It computes the error at the output and propagates it backward through the network to update weights and biases. Mechanism: Uses the chain rule of calculus to calculate how much each weight contributed to the overall error. Error flows backward from output → hidden → input layers."
+ },
+ {
+  "id": "Forward_and_Backward_Propagation_c2",
+  "type": "text",
+  "source": "Forward and Backward Propagation.pdf",
+  "page_start": 11,
+  "page_end": 11,
+  "section": "Relationship",
+  "text": "• Forward pass: 𝑥→𝑧→𝑎→ො𝑦→𝐿 • Backward pass: They are two halves of training. Aspect Forward Propagation Backward Propagation Direction Input → Output Output → Input Purpose Compute prediction Compute gradients"
+ },
+ {
+  "id": "Forward_and_Backward_Propagation_c3",
+  "type": "text",
+  "source": "Forward and Backward Propagation.pdf",
+  "page_start": 13,
+  "page_end": 13,
+  "section": "Key intuition",
+  "text": "• Forward propagation = compute prediction • Backward propagation = compute blame (gradients) • Chain rule = connects all derivatives • Optimizer = updates weights"
+ },
+ {
+  "id": "Forward_and_Backward_Propagation_c4",
+  "type": "text",
+  "source": "Forward and Backward Propagation.pdf",
+  "page_start": 18,
+  "page_end": 18,
+  "section": "Pseudocode (Forward + Backward)",
+  "text": "initialize weights W1, W2, biases b1, b2 # Forward pass z1 = W1 * x + b1 a1 = sigmoid(z1) z2 = W2 * a1 + b2 y_hat = sigmoid(z2) loss = (y - y_hat)^2 # Backward pass dL_dy = 2*(y_hat - y) dy_dz2 = sigmoid'(z2) dL_dW2 = dL_dy * dy_dz2 * a1 dL_dW1 = dL_dy * dy_dz2 * W2 * sigmoid'(z1) * x # Update W1 = W1 - lr * dL_dW1 W2 = W2 - lr * dL_dW2"
+ },
+ {
+  "id": "Forward_and_Backward_Propagation_t0_0",
+  "type": "table",
+  "source": "Forward and Backward Propagation.pdf",
+  "page_start": 3,
+  "page_end": 3,
+  "section": "Forward Propagation (Forward Pass)",
+  "text": "Table:\n|  |  |\n|---|---|\n|  |  |\n|  |  |"
+ },
+ {
+  "id": "Forward_and_Backward_Propagation_t1_0",
+  "type": "table",
+  "source": "Forward and Backward Propagation.pdf",
+  "page_start": 4,
+  "page_end": 4,
+  "section": "Steps",
+  "text": "Table:\n|  |  |\n|---|---|\n|  |  |\n|  |  |"
+ },
+ {
+  "id": "Forward_and_Backward_Propagation_t2_0",
+  "type": "table",
+  "source": "Forward and Backward Propagation.pdf",
+  "page_start": 4,
+  "page_end": 4,
+  "section": "Steps",
+  "text": "Table:\n|  |  |\n|---|---|\n|  |  |\n|  |  |"
+ },
+ {
+  "id": "Forward_and_Backward_Propagation_t3_0",
+  "type": "table",
+  "source": "Forward and Backward Propagation.pdf",
+  "page_start": 7,
+  "page_end": 7,
+  "section": "Steps (Point Form)",
+  "text": "Table:\n|  |  |\n|---|---|\n|  |  |\n|  |  |"
+ },
+ {
+  "id": "Forward_and_Backward_Propagation_t4_0",
+  "type": "table",
+  "source": "Forward and Backward Propagation.pdf",
+  "page_start": 7,
+  "page_end": 7,
+  "section": "Steps (Point Form)",
+  "text": "Table:\n|  |  |\n|---|---|\n|  |  |\n|  | 𝐿 |"
+ },
+ {
+  "id": "Forward_and_Backward_Propagation_t5_0",
+  "type": "table",
+  "source": "Forward and Backward Propagation.pdf",
+  "page_start": 14,
+  "page_end": 14,
+  "section": "(1 hidden layer network) #1",
+  "text": "Table:\n|  |  |\n|---|---|\n|  |  |\n|  |  |"
+ },
+ {
+  "id": "Forward_and_Backward_Propagation_t6_0",
+  "type": "table",
+  "source": "Forward and Backward Propagation.pdf",
+  "page_start": 17,
+  "page_end": 17,
+  "section": "Backward propagation (chain rule)",
+  "text": "Table:\n|  |  |\n|---|---|\n| Step 4: Gradient w.r.t 𝑤 1 𝜕𝐿 𝜕𝐿 𝜕𝑦ො 𝜕𝑧 𝜕𝑎 𝜕𝑧 2 1 1 = ⋅ ⋅ ⋅ ⋅ 𝜕𝑤 𝜕𝑦ො 𝜕𝑧 𝜕𝑎 𝜕𝑧 𝜕𝑤 1 2 1 1 1 = 0.7 ⋅ 0.2275 ⋅ −1 ⋅ 0.62 1 − 0.62 ⋅ 1 = −0.037 Step 5: Weight update w.r.t 𝑤 2 𝜕𝐿 𝑤 : = 𝑤 − 𝜂 2 2 𝜕𝑤 2 𝑤 : = −1 − 0.1 0.0987 = −1.00987 2 𝑤 : = 0.5 − 0.1 −0.037 = 0.5037 1 |  |"
+ },
+ {
+  "id": "nlpmodeling2_c0",
+  "type": "text",
+  "source": "nlpmodeling2.pdf",
+  "page_start": 1,
+  "page_end": 1,
+  "section": "Introduction: BERT",
+  "text": "BERT is a bidirectional encoder representation of transformers. It is widely used in real-world applications: • Google Search (highlighting most relevant text). • Sentiment analysis. • Email classification (spam detection). • Many other NLP tasks. Google introduced BERT in 2018 to bring the power of transformers into classificationand ranking tasks."
+ },
+ {
+  "id": "nlpmodeling2_c1",
+  "type": "text",
+  "source": "nlpmodeling2.pdf",
+  "page_start": 1,
+  "page_end": 1,
+  "section": "Why BERT was Needed",
+  "text": "Traditional models before 2018 were based on RNNs, which process textsequentially and struggle with long-range dependencies. Transformers solved this with: • Self-attention →captures long-range dependencies. • Parallelized training →faster than RNNs. However, transformers were originally designed for machine translation using an encoder-decoder architecture : • Encoder →Understands source language. • Decoder →Generates target language. For classification tasks (e.g., spam detection, sentiment analysis): • We only need to understand the text , not generate new text. • Decoder is unnecessary and wasteful."
+ },
+ {
+  "id": "nlpmodeling2_c2",
+  "type": "text",
+  "source": "nlpmodeling2.pdf",
+  "page_start": 1,
+  "page_end": 1,
+  "section": "Solution by Google researchers",
+  "text": "Remove the decoder. Refine and stack only the encoder blocks . This gave rise to BERT."
+ },
+ {
+  "id": "nlpmodeling2_c3",
+  "type": "text",
+  "source": "nlpmodeling2.pdf",
+  "page_start": 1,
+  "page_end": 1,
+  "section": "Core Structure",
+  "text": "12 Transformer Encoder Blocks stacked sequentially."
+ },
+ {
+  "id": "nlpmodeling2_c4",
+  "type": "text",
+  "source": "nlpmodeling2.pdf",
+  "page_start": 1,
+  "page_end": 1,
+  "section": "Key idea",
+  "text": "Use encoder outputs directly for predictions instead of feeding them to adecoder."
+ },
+ {
+  "id": "nlpmodeling2_c5",
+  "type": "text",
+  "source": "nlpmodeling2.pdf",
+  "page_start": 2,
+  "page_end": 2,
+  "section": "Encoder Refresher",
+  "text": "Each encoder block performs the following steps: • Input Representation – Word embeddings + positional encodings are used as input. • Multi-Head Self Attention – Captures contextual meaning of words. – Example: ”Apple” → ∗Initially 50% fruit, 50% company. ∗In context of ”iPhone,” embedding shifts towards company . ∗Different heads capture different relationships (e.g., Apple + iPhone as entity, offer on iPhone as context). – Stabilizes training. • Feed Forward Network (FFN) – Adds non-linearity. – Increases model parameters to capture complex patterns. Output of Encoder →Contextualized vectors for each word embedding."
+ },
+ {
+  "id": "nlpmodeling2_c6",
+  "type": "text",
+  "source": "nlpmodeling2.pdf",
+  "page_start": 2,
+  "page_end": 2,
+  "section": "From Encoders to Classification",
+  "text": "Each word’s embedding is contextualized using multi-head attention. Final encoder layer outputs contextualized vectors of same size as inputs. These vectors contain: • Word’s general meaning. • Entity associations & dependencies. For classification (e.g., spam vs. not spam): • Instead of generating text, we add a classification layer on top of the encoder outputs. • A special token like [CLS] is used →its embedding represents the whole sequence →passed to classifier."
+ },
+ {
+  "id": "nlpmodeling2_c7",
+  "type": "text",
+  "source": "nlpmodeling2.pdf",
+  "page_start": 2,
+  "page_end": 2,
+  "section": "Why BERT is Powerful",
+  "text": "• Learns deep contextualized word representations : – Word meaning changes dynamically based on context. – Captures both left and right context (bidirectional). • Removes unnecessary decoder complexity. • General-purpose: works across multiple NLP tasks with fine-tuning."
+ },
+ {
+  "id": "nlpmodeling2_c8",
+  "type": "text",
+  "source": "nlpmodeling2.pdf",
+  "page_start": 3,
+  "page_end": 3,
+  "section": "High-Level Workflow",
+  "text": "• Input Text: Takes in raw text. • Tokenization: Converts text into a sequence of integer tokens, optionally adding special tokens (CLS, SEP, MASK). • Transformer Encoder: Applies multiple stacked Transformer blocks to generate contextualized hidden states. • Output: The hidden states from the last layer serve as contextual embeddings for each token."
+ },
+ {
+  "id": "nlpmodeling2_c9",
+  "type": "text",
+  "source": "nlpmodeling2.pdf",
+  "page_start": 3,
+  "page_end": 3,
+  "section": "Core Modules",
+  "text": "– Converts English text into a sequence of integers (tokens). – Converts tokens into real-valued vectors in a lower-dimensional space. – Represents the discrete tokens in a continuous Euclidean space. – Stack of Transformer blocks with self-attention (no causal masking). – Produces contextualized representations for each token. – Converts final embeddings into probability distributions over tokens. – Acts like a decoder during pre-training (masked language modeling). – Often removed during downstream tasks (e.g., question answering, sentiment analysis) and replaced with task-specific layers. Note The latent vector representations from the encoder are reused for transfer learning, allowing efficient fine-tuning on new tasks."
+ },
+ {
+  "id": "nlpmodeling2_c10",
+  "type": "text",
+  "source": "nlpmodeling2.pdf",
+  "page_start": 3,
+  "page_end": 3,
+  "section": "BERT Embeddings",
+  "text": "BERTBASE uses three types of embeddings: token type, position, and segment type. (BERTLARGE is similar but larger in size.)"
+ },
+ {
+  "id": "nlpmodeling2_c11",
+  "type": "text",
+  "source": "nlpmodeling2.pdf",
+  "page_start": 3,
+  "page_end": 3,
+  "section": "Tokenizer",
+  "text": "BERT uses WordPiece tokenizer (sub-word strategy, similar to byte-pair encoding). Vocabulary size: 30,000 tokens. Any token not in the vocabulary is replaced with [UNK] (”unknown”)."
+ },
+ {
+  "id": "nlpmodeling2_c12",
+  "type": "text",
+  "source": "nlpmodeling2.pdf",
+  "page_start": 3,
+  "page_end": 4,
+  "section": "Embedding Layer Components",
+  "text": "• Token Type Embedding – Converts a one-hot vector into a dense vector based on the token type. • Position Embedding – Captures the position of a token in the sequence. – Uses absolute position embeddings: each position maps to a real-valued vector, each dimension being a sinusoidal function of the position. • Segment Type Embedding – Vocabulary: 0 or 1 – Type-0: tokens before the [SEP] token – Type-1: tokens after the [SEP] token – Produces a dense vector representing which text segment the token belongs to. • Combined Embedding – The three vectors ( token + position + segment) are added together. – The combined vector is normalized using LayerNorm . – Output: a 768-dimensional vector per token (for BERTBASE)."
+ },
+ {
+  "id": "nlpmodeling2_c13",
+  "type": "text",
+  "source": "nlpmodeling2.pdf",
+  "page_start": 4,
+  "page_end": 4,
+  "section": "Forward Pass",
+  "text": "These embeddings are passed through 12 Transformer encoder blocks. Final vectors are decoded back to the 30,000-dimensional vocabulary space using a simple affine transformation layer. Note The three kinds of embedding used by BERT: token type, position, and segment type."
+ },
+ {
+  "id": "nlpmodeling2_c14",
+  "type": "text",
+  "source": "nlpmodeling2.pdf",
+  "page_start": 4,
+  "page_end": 4,
+  "section": "BERT Architectural Family",
+  "text": "The encoder stack of BERT has two main parameters: • L – Number of layers (Transformer encoder blocks) • H – Hidden size (dimension of embeddings / hidden states) Other fixed parameters: • Number of self-attention heads = H / 64 • Feed-forward (FFN) size / filter size = 4 × H By varying L and H, we can create different versions of BERT. Note Feed-forward size = Filter size = Number of dimensions in the middle layer of theFFN. Hidden size = Embedding size = Number of real numbers used to represent atoken."
+ },
+ {
+  "id": "nlpmodeling2_c15",
+  "type": "text",
+  "source": "nlpmodeling2.pdf",
+  "page_start": 4,
+  "page_end": 4,
+  "section": "Fine-Tuning BERT",
+  "text": "After pre-training, BERT serves as a general-purpose language model that can be fine-tuned for a wide range of NLP tasks with smaller datasets and less training time. Fine-tuning adjusts the pre-trained model’s parameters slightly to specialize it forspecific downstream applications such as: • Sentiment Classification (e.g., positive/negative reviews) • Sentence Classification (e.g., topic or intent detection) • Question Answering (e.g., SQuAD dataset) • Multiple-Choice Reasoning (e.g., SWAG dataset) • Part-of-Speech Tagging (e.g., labeling words with grammatical roles)"
+ },
+ {
+  "id": "nlpmodeling2_c16",
+  "type": "text",
+  "source": "nlpmodeling2.pdf",
+  "page_start": 5,
+  "page_end": 5,
+  "section": "How Fine-Tuning Works",
+  "text": "• Start with the pre-trained BERT model • Replace the pre-training task heads (like MLM and NSP) with a new task-specific output layer. • Feed the [CLS] token’s final vector into this layer for classification tasks. • Train the entire model (including BERT weights) for a few epochs on the new dataset. In the original BERT paper, fine-tuning BERT-Large for just 1 hour on a Cloud TPU achieved state-of-the-art results on: • GLUE Benchmark (9 NLP tasks) • SQuAD v1.1 & v2.0 (Question Answering) • SWAG (Reasoning benchmark)"
+ },
+ {
+  "id": "nlpmodeling2_c17",
+  "type": "text",
+  "source": "nlpmodeling2.pdf",
+  "page_start": 5,
+  "page_end": 5,
+  "section": "RoBERTa (Robustly Optimized BERT Approach)",
+  "text": "• Developer: Facebook AI (2019) • Improvement: Removed the Next Sentence Prediction (NSP) objective. • Enhancement: Trained on larger mini-batches, more data, and longersequences. • Effect: Achieved better performance on GLUE and SQuAD benchmarks. • Key Idea: BERT was undertrained — RoBERTa fixed that by training longer andsmarter."
+ },
+ {
+  "id": "nlpmodeling2_c18",
+  "type": "text",
+  "source": "nlpmodeling2.pdf",
+  "page_start": 5,
+  "page_end": 5,
+  "section": "DistilBERT",
+  "text": "• Developer: Hugging Face (2019) • Improvement: Lightweight, 40% smaller and 60% faster than BERT. • Technique: Knowledge Distillation — a smaller “student” network learns froma larger “teacher” BERT model. • Effect: Retains 97% of BERT’s performance while being more efficient. • Key Use: Deployed in production systems needing fast inference."
+ },
+ {
+  "id": "nlpmodeling2_c19",
+  "type": "text",
+  "source": "nlpmodeling2.pdf",
+  "page_start": 5,
+  "page_end": 5,
+  "section": "ALBERT (A Lite BERT)",
+  "text": "• Developer: Google Research & Toyota Technological Institute (2019) • Improvement: Reduced parameters by factorization and parameter sharing. • Technique: Factorized embedding parameterization (decoupling vocabulary andhidden size), Crosslayer parameter sharing. • Effect: Much smaller memory footprint without performance loss. • Key Idea: Same architecture as BERT, but more efficient in memory and speed."
+ },
+ {
+  "id": "nlpmodeling2_c20",
+  "type": "text",
+  "source": "nlpmodeling2.pdf",
+  "page_start": 5,
+  "page_end": 5,
+  "section": "TinyBERT & MiniBERT",
+  "text": "• Goal: Further compress BERT for on-device NLP. • Method: Distillation and pruning while retaining task-specific accuracy. • Use Case: Mobile devices, chatbots, and low-resource environments."
+ },
+ {
+  "id": "nlpmodeling2_c21",
+  "type": "text",
+  "source": "nlpmodeling2.pdf",
+  "page_start": 6,
+  "page_end": 6,
+  "section": "SpanBERT",
+  "text": "• Improvement: Predicts spans of text (multiple consecutive tokens) instead ofsingle masked words. • Effect: Enhanced understanding of multi-word expressions and entity-levelrelationships. • Use Case: Information extraction and question answering."
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c0",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 1,
+  "page_end": 1,
+  "section": "Chapter 2: Feedforward Neural Networks",
+  "text": "1. Fundamentals of Neural Networks 1.1. Perceptron and multi-layer perceptron (MLP)"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c1",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 2,
+  "page_end": 2,
+  "section": "Perceptron vs. Neuron",
+  "text": "• In deep learning, the terms “perceptron” and “neuron” are related but have distinct meanings, and they are not, exactly, the same. • While both concepts are fundamental building blocks of neural networks, they differ in their historical origins and functionality in modern deep learning models"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c2",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 3,
+  "page_end": 3,
+  "section": "Perceptron: The Simplest Neural Unit",
+  "text": "• A perceptron is the earliest form of a neural network unit, introduced by Frank Rosenblatt in 1958. • It is a binary classifier that makes predictions based on a linear combination of input features. • The perceptron algorithm was one of the first algorithms used to implement a simple neural network. • Perceptrons are supervised learning algorithms and is a type of an Artificial neuron networks (ANN)."
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c3",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 4,
+  "page_end": 4,
+  "section": "Perceptron",
+  "text": "A perceptron is a specific type of neuron, introduced by Frank Rosenblatt (1957). It is: • The simplest artificial neuron model • Uses a step (threshold) activation function • Designed for binary classification Formula: 𝑦= ቊ1 if 𝑤⋅𝑥+ 𝑏≥0 0 otherwise • Linear classifier • Can only solve linearly separable problems (e.g., AND, OR) • Cannot solve XOR (classic limitation)"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c4",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 7,
+  "page_end": 7,
+  "section": "Components of a Perceptron",
+  "text": "• Inputs: The perceptron takes several inputs (x1, x2,…, xn) • Weights: Each input is associated with a weight (w1, w2,…, wn). • Bias: A bias term (b) is added to shift the decision boundary. • Activation Function: The perceptron uses a step function (a simple thresholding function) to determine whether the weighted sum of inputs plus the bias is above or below a certain threshold. • Binary Output: The output of a perceptron is binary (1 or 0), making it suitable for linearly separable classification problems."
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c5",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 8,
+  "page_end": 8,
+  "section": "Limitations of Perceptron",
+  "text": "• Linear separability: The perceptron can only solve problems that are linearly separable (i.e., it can only classify data that can be separated by a straight line or hyperplane). It cannot solve more complex problems like XOR. • Single-layer model: The original perceptron is a single-layer model and does not have hidden layers, limiting its expressiveness."
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c6",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 9,
+  "page_end": 9,
+  "section": "Training ANNs",
+  "text": "Training set S of examples {x, t} ─x is an input vector and ─t the desired target vector Example: Logical And S = {(0,0),0}, {(0,1),0}, {(1,0),0}, {(1,1),1} • Iterative process Present a training example x , compute network output y , compare output y with target t, adjust weights and thresholds Learning rule Specifies how to change the weights w and thresholds of the network as a function of the inputs x, output y and target t."
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c7",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 10,
+  "page_end": 10,
+  "section": "Perceptron Learning Rule",
+  "text": "w’=w + (t-y) x Or in components w’i = wi + wi = wi + (t-y) xi (i=1..n+1) With wn+1 = and xn+1=-1 The parameter is called the learning rate. It determines the magnitude of weight updates wi . If the output is correct (t=y) the weights are not changed (wi =0). If the output is incorrect (t y) the weights wi are changed such that the output of the TLU for the new weights w’i is closer/further to the input xi."
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c8",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 11,
+  "page_end": 11,
+  "section": "Perceptron Training Algorithm",
+  "text": "for each training vector pair (x,t) evaluate the output y when x is the input if yt then form a new weight vector w’ according to w’=w + (t-y) x else do nothing end if end for Until y=t for all training vector pairs"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c9",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 12,
+  "page_end": 12,
+  "section": "Single Layer Perceptron",
+  "text": "• Consists of input layer connected directly to the output layer • No hidden layer present • Can only solve linearly separable problems (e.g. AND, OR) • Can not ole nonlinear problem (e.g. XOR)"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c10",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 13,
+  "page_end": 13,
+  "section": "Boolean Functions",
+  "text": "Perceptron can be used to represent the following Boolean functions: ─AND ─OR ─Any m-of-n function ─NOT ─NAND (NOT AND) ─NOR (NOT OR) Every Boolean function can be represented by a network of interconnected units based on these primitives Two levels (i.e., one hidden layer) is enough!!!"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c11",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 14,
+  "page_end": 14,
+  "section": "Boolean OR, AND",
+  "text": "Not Linear separable → Cannot be represented by a single-layer perceptron"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c12",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 15,
+  "page_end": 15,
+  "section": "Perceptron Convergence Theorem",
+  "text": "The algorithm converges to the correct classification if the training data is linearly separable and is sufficiently small If two classes of vectors x1 and x2 are linearly separable, the application of the perceptron training algorithm will eventually result in a weight vector w0, such that w0 defines a TLU whose decision hyper-plane separates x1 and x2 (Rosenblatt 1962). Solution w0 is not unique, since if w0 x =0 defines a hyper-plane, so does w’0 = k w0."
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c13",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 16,
+  "page_end": 16,
+  "section": "Perceptron Linear Separable Functions",
+  "text": "Minsky & Papert (1969) Perceptrons can only represent linearly separable functions. Not linearly separable"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c14",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 17,
+  "page_end": 17,
+  "section": "Multi Layer Perceptron (MLP)",
+  "text": "• Extension of perceptron with one or more hidden layer • Hidden Units: • Hidden units are nodes that are situated between the input nodes and the output nodes. • Hidden units allow a network to learn non-linear functions. • Hidden units allow the network to represent combinations of the input features. • Use nonlinear activation function • Can solve nonlinear problem (e.g. XOR) • Backbone of modern neural network (classification, regression, etc.. )"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c15",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 18,
+  "page_end": 18,
+  "section": "XOR",
+  "text": "Let’s consider a single hidden layer network, using as building blocks Not Linear separable → Cannot be represented by a single-layer perceptron"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c16",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 20,
+  "page_end": 20,
+  "section": "Perceptron vs Multi Layer Perceptron",
+  "text": "1. Single Layer Perceptron • Consists of input layer connected directly to the output layer. • No hidden layer present. • Can only solve linearly separable problems (e.g., AND, OR). • Cannot solve non-linear problems (e.g., XOR). 2. Mul layer Perceptron (MLP) • Extension of perceptron with one or more hidden layers. • Uses non-linear activation functions. • Can solve non-linear and complex problems (e.g., XOR). • Backbone of modern neural networks (classification, regression, etc.)."
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c17",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 21,
+  "page_end": 21,
+  "section": "Neuron A Generalized Unit in Neural Networks",
+  "text": "• A neuron, or artificial neuron, is a more generalized version of the perceptron and is the building block of modern deep learning architectures. • Neurons in deep learning are part of multi-layer neural networks, which can have multiple hidden layers."
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c18",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 22,
+  "page_end": 22,
+  "section": "Neuron (artificial neuron)",
+  "text": "A neuron is the general concept inspired by a biological brain cell. In artificial intelligence, an artificial neuron is a mathematical unit that: • Takes several inputs • Multiplies them by weights • Adds a bias • Applies an activation function • Produces an output Mathematically: 𝑦= 𝑓𝑤1𝑥1 + 𝑤2𝑥2+. . . +𝑏 Examples of activation functions: • Sigmoid • ReLU • Tanh • Softmax So, “neuron” = the basic building block of neural networks."
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c19",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 23,
+  "page_end": 25,
+  "section": "Key Differences and Features of a Neuron",
+  "text": "Activation Function: Unlike the perceptron, which uses a simple step function for activation, neurons in modern neural networks can use a variety of activation functions, such as: Multi-layer Networks: • Neurons are part of more sophisticated architectures called multi-layer perceptrons (MLPs) or deep neural networks, where neurons are organized into layers (input layer, hidden layers, and output layer). • Each layer performs computations, and the output of one layer is fed as input to the next. Continuous Output: • Neurons can output continuous values, unlike the binary output of a perceptron. • This makes them more versatile for tasks like regression, multi-class classification, and complex feature extraction. Learning through Backpropagation:"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c20",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 25,
+  "page_end": 25,
+  "section": "Key Differences and Features of a Neuron",
+  "text": "Learning through Backpropagation: • Neurons in deep learning models are trained using backpropagation and gradient descent, which adjusts the weights based on the error between the predicted and actual outputs. • The perceptron uses a simpler update rule that works only for linearly separable problems."
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c21",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 26,
+  "page_end": 26,
+  "section": "Modern Neural Networks",
+  "text": "Deep Learning Neurons: In modern deep learning, neurons are the generalized units that can handle non-linear patterns and are stacked in multiple layers, giving rise to deep neural networks (DNNs). Non-linearity: The introduction of non-linear activation functions allows neurons to model more complex, non-linearly separable data, overcoming the limitations of the simple perceptron"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c22",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 28,
+  "page_end": 28,
+  "section": "Relationship",
+  "text": "Every perceptron is a neuron, but not every neuron is a Perceptron: Think of it like: • Neuron = “vehicle” • Perceptron = “bicycle” A bicycle is a vehicle, but not all vehicles are bicycles. In modern deep learning We mostly say “neuron” when referring to: • Units in neural networks • CNNs, RNNs, Transformers, etc. • Multi-Layer perceptron (MLP) The perceptron is mainly used to: • Teach the basics of neural networks • Explain linear classifiers • Show historical origins"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c23",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 30,
+  "page_end": 30,
+  "section": "Supervised Learning Overview",
+  "text": "• Overview • Notation • 1D Linear regression example • Model • Loss function • Training • Testing • Where are we going?"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c24",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 31,
+  "page_end": 31,
+  "section": "a mathematical equation",
+  "text": "• Computing the outputs from the inputs = inference • Example: • Input: age and mileage of secondhand Toyota corolla • Output: estimated price of car"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c25",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 32,
+  "page_end": 32,
+  "section": "Overview",
+  "text": "• Model also includes parameters. • Parameters affect outcome of equation."
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c26",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 32,
+  "page_end": 32,
+  "section": "Model represents a family of equations",
+  "text": "Training a model = finding parameters that predict outputs “well” from inputs for a training dataset of input/output pairs"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c27",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 33,
+  "page_end": 34,
+  "section": "Notation",
+  "text": "• Overview • Notation • 1D Linear regression example • Model • Loss function • Training • Testing • Where are we going? Variables always Roman letters Normal = scalar Bold = vector Capital Bold = matrix Functions always square brackets Normal = returns scalar Bold = returns vector Capital Bold = returns matrix Structured or tabular data"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c28",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 36,
+  "page_end": 36,
+  "section": "Loss function",
+  "text": "• Loss function or cost function measures how bad model is. • Given/using training dataset of I pairs of input/output examples: or for short: Returns a scalar that is smaller when model maps inputs to outputs better"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c29",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 37,
+  "page_end": 37,
+  "section": "Training",
+  "text": "• Given the Loss function: Returns a scalar that is smaller when model maps inputs to outputs better"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c30",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 38,
+  "page_end": 38,
+  "section": "Testing",
+  "text": "• To test the model, run on a separate test dataset of input / output pairs."
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c31",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 38,
+  "page_end": 38,
+  "section": "Why?",
+  "text": "• See how well it generalizes to new data."
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c32",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 39,
+  "page_end": 39,
+  "section": "Supervised learning",
+  "text": "• Overview • Notation • 1D Linear regression example • Model • Loss function • Training • Testing • Where are we going?"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c33",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 40,
+  "page_end": 41,
+  "section": "1D Linear regression model",
+  "text": "• Predicts a single output y from a single input x. • Describes the relationship between them as a straight line • Model • Predicts a single output y from a single input x. • Describes the relationship between them as a straight line • Model"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c34",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 42,
+  "page_end": 42,
+  "section": "1D Linear regression model",
+  "text": "• Predicts a single output y from a single input x. • Describes the relationship between them as a straight line • Model"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c35",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 42,
+  "page_end": 43,
+  "section": "• Parameters",
+  "text": "Figures from http://udlbook.com Figures from http://udlbook.com"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c36",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 45,
+  "page_end": 61,
+  "section": "1D Linear regression loss function",
+  "text": "Figures from http://udlbook.com “Least squares loss function” Figures from http://udlbook.com “Least squares loss function” Figures from http://udlbook.com “Least squares loss function” Figures from http://udlbook.com “Least squares loss function” Figures from http://udlbook.com Figures from http://udlbook.com Figures from http://udlbook.com Figures from http://udlbook.com Figures from http://udlbook.com Figures from http://udlbook.com Figures from http://udlbook.com Figures from http://udlbook.com Figures from http://udlbook.com Figures from http://udlbook.com Figures from http://udlbook.com"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c37",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 62,
+  "page_end": 62,
+  "section": "Possible objections",
+  "text": "• But you can fit the line model in closed form! • Yes – but we won’t be able to do this for more complex models • But we could exhaustively try every slope and intercept combo! • Yes – but we won’t be able to do this when there are a million parameters"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c38",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 63,
+  "page_end": 63,
+  "section": "1D Linear regression testing",
+  "text": "• Test with separate unseen set of paired input/output data • Measure performance • Degree to which this is same as training = generalization • Might not generalize well because • Model too simple • doesn’t fit well to training data • this is known as undefitting • Model too complex • fits to statistical peculiarities of data • this is known as overfitting"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c39",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 64,
+  "page_end": 64,
+  "section": "Example",
+  "text": "Image posted at https://thecorrelation.in/overfitting-an-underfitting/"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c40",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 65,
+  "page_end": 65,
+  "section": "Supervised learning",
+  "text": "• Overview • Notation • 1D Linear regression example • Model • Loss function • Training • Testing • Where are we going?"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c41",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 66,
+  "page_end": 66,
+  "section": "Where are we going?",
+  "text": "• Shallow neural networks (a more flexible model) • Deep neural networks (an even more flexible model) • Loss functions (where did least squares come from?) • How to train neural networks (gradient descent and variants) • How to measure performance of neural networks (generalization)"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c42",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 67,
+  "page_end": 67,
+  "section": "1D regression vs. shallow neural nets",
+  "text": "• 1D regression model is obviously limited • Want to be able to describe input/output that are not lines • Want multiple inputs • Want multiple outputs • Shallow neural networks • Flexible enough to describe arbitrarily complex input/output mappings • Can have as many inputs as we want • Can have as many outputs as we want"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c43",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 68,
+  "page_end": 68,
+  "section": "Shallow neural networks",
+  "text": "• Example network, 1 input, 1 output • Universal approximation theorem • More than one output • More than one input • General case • Number of regions"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c44",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 70,
+  "page_end": 71,
+  "section": "Example shallow network",
+  "text": "Rectified Linear Unit (particular kind of activation function) This model has 10 parameters: (least squares), we can • Represents a family of functions • Parameters determine particular function • Given parameter values, we can perform inference • Given training dataset and loss function change parameters to minimize loss function"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c45",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 75,
+  "page_end": 80,
+  "section": "Example shallow neural network",
+  "text": "Input layer Output layer Hidden layer Figures from http://udlbook.com Input layer Output layer Hidden layer Figures from http://udlbook.com Compute three linear functions 1 Figures from http://udlbook.com Figures from http://udlbook.com Figures from http://udlbook.com Sum the weighted hidden units and add offset to create output"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c46",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 83,
+  "page_end": 85,
+  "section": "Depicting neural networks",
+  "text": "Each parameter multiplies its source and adds to its target Figures from http://udlbook.com Figures from http://udlbook.com Figures from http://udlbook.com"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c47",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 87,
+  "page_end": 87,
+  "section": "Some terminology",
+  "text": "• Y-offsets = biases • Slopes = weights • Values after ReLU (activation functions) = activations • Values before ReLU = pre-activations • One hidden layer = shallow neural network • More than one hidden layer = deep neural network • Number of hidden units ≈ network capacity Input layer Output layer Hidden layer Figures from http://udlbook.com"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c48",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 88,
+  "page_end": 88,
+  "section": "Shallow neural networks",
+  "text": "• Example network, 1 input, 1 output • Universal approximation theorem • More than one output • More than one input • General case • Number of regions"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c49",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 92,
+  "page_end": 92,
+  "section": "Shallow neural networks",
+  "text": "• Example network, 1 input, 1 ouput • Universal approximation theorem • More than one output • More than one input • General case • Terminology • Number of regions"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c50",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 93,
+  "page_end": 93,
+  "section": "Shallow neural networks with Two outputs",
+  "text": "• 1 input, 4 hidden units, 2 outputs 33 Figures from http://udlbook.com"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c51",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 94,
+  "page_end": 94,
+  "section": "Shallow neural networks",
+  "text": "• Example network, 1 input, 1 ouput • Universal approximation theorem • More than one output • More than one input • General case • Number of regions"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c52",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 95,
+  "page_end": 101,
+  "section": "Two inputs and one output",
+  "text": "• 2 inputs, 3 hidden units, 1 output Figures from http://udlbook.com Figures from http://udlbook.com Figures from http://udlbook.com"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c53",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 103,
+  "page_end": 103,
+  "section": "Shallow neural networks",
+  "text": "• Example network, 1 input, 1 ouput • Universal approximation theorem • More than one output • More than one input • General case • Number of regions"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c54",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 104,
+  "page_end": 104,
+  "section": "Arbitrary inputs, hidden units, outputs",
+  "text": "• Do Outputs, D hidden units, and Di inputs • e.g., Three inputs, three hidden units, two outputs Figures from http://udlbook.com • #D hd equations #Do yj equations"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c55",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 107,
+  "page_end": 107,
+  "section": "Terminology",
+  "text": "• Y-offsets = biases • Slopes = weights • Everything in one layer connected to everything in the next = fully connected network • No loops = feedforward network • Values after ReLU (activation functions) = activations • Values before ReLU = pre-activations • One hidden layer = shallow neural network • More than one hidden layer = deep neural network • Number of hidden units ≈ network capacity Figures from http://udlbook.com"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c56",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 108,
+  "page_end": 108,
+  "section": "Shallow neural networks",
+  "text": "• Example network, 1 input, 1 ouput • Universal approximation theorem • More than one output • More than one input • General case • Number of regions"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c57",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 109,
+  "page_end": 109,
+  "section": "Number of output regions",
+  "text": "• In general, each output consists of D dimensional convex polytopes. • With two inputs, and three outputs, we saw there were seven polygons: Figures from http://udlbook.com"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c58",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 110,
+  "page_end": 110,
+  "section": "Highlighted point = 500 hidden units or 51,001 parameters",
+  "text": "• In general, each output consists of D dimensional convex polytopes."
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c59",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 111,
+  "page_end": 112,
+  "section": "Number of regions",
+  "text": "• Number of regions created by 𝐷> Di planes in 𝐷𝑖dimensions was proved by Zaslavsky (1975) to be: Binomial coefficients! • How big is this? It’s greater than 2𝐷𝑖but less than 2𝐷. We have built a model that can: • take an arbitrary number of inputs • output an arbitrary number of outputs • model a function of arbitrary complexity between the two"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c60",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 114,
+  "page_end": 115,
+  "section": "Deep neural networks",
+  "text": "• Networks with more than one hidden layer • Intuition becomes more difficult! • Two-layer neural network • Hyperparameters • Notation change and general case • Shallow vs. deep networks"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c61",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 118,
+  "page_end": 118,
+  "section": "Remember shallow net with 2 outputs?",
+  "text": "• 1 input, 4 hidden units, 2 outputs Figures from http://udlbook.com"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c62",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 119,
+  "page_end": 122,
+  "section": "Networks as composing functions",
+  "text": "Consider the pre-activations at the second hidden units At this point, it’s a one-layer network with three outputs Figures from http://udlbook.com Consider the pre-activations at the second hidden units At this point, it’s a one-layer network with three outputs Figures from http://udlbook.com Figures from http://udlbook.com Figures from http://udlbook.com"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c63",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 126,
+  "page_end": 126,
+  "section": "Deep neural networks",
+  "text": "• Two-layer neural network • Hyperparameters • Notation change and general case • Shallow vs. deep networks"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c64",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 127,
+  "page_end": 127,
+  "section": "Hyperparameters",
+  "text": "• 𝐾layers = depth of network • 𝐷k hidden units per layer = width of network"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c65",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 127,
+  "page_end": 127,
+  "section": "Are these learned in training?",
+  "text": "• These are called hyperparameters – chosen before training the network • Can try retraining with different hyperparameters – hyperparameter optimization or hyperparameter search"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c66",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 128,
+  "page_end": 128,
+  "section": "Hyperparameters",
+  "text": "• For fixed hyperparameters (e.g., 𝐾= 2 layers with 𝐷 k= 3 hidden units in each): the model describes a family of functions the parameters determine the particular function • Hence, when we also consider the hyperparameters: Neural networks are representing a family of families of functions relating input to output"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c67",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 131,
+  "page_end": 131,
+  "section": "Deep neural networks",
+  "text": "• Two-layer neural network • Hyperparameters • Notation change and general case • Shallow vs. deep networks"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c68",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 138,
+  "page_end": 138,
+  "section": "Deep neural networks",
+  "text": "• Two-layer neural network • Hyperparameters • Notation change and general case • Shallow vs. deep networks"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c69",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 139,
+  "page_end": 139,
+  "section": "Shallow vs. deep networks",
+  "text": "The best results are created by deep networks with many layers. • 50-1000 layers for most applications • Best results in • Computer vision • Natural language processing • Graph neural networks • Generative models • Reinforcement learning"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c70",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 140,
+  "page_end": 140,
+  "section": "Ability to approximate diff. functions?",
+  "text": "Both obey the universal approximation theorem. Argument: One layer is enough, and for deep networks could arrange for the other layers to compute the identity function."
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c71",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 141,
+  "page_end": 142,
+  "section": "N of linear regions per parameter",
+  "text": "5 layers 10 hidden units per layer 471 parameters 161,501 linear regions 5 layers 50 hidden units per layer 10,801 parameters >1040 linearregions Figures from http://udlbook.com For a fixed parameter budget, deeper networks produce more linear regions than shallower ones • But there are dependencies between them • Perhaps similar symmetries in real-world functions? Unknown"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c72",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 143,
+  "page_end": 143,
+  "section": "Depth efficiency",
+  "text": "• There are some functions that require a shallow network with exponentially more hidden units than a deep network to achieve an equivalent approximation."
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c73",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 143,
+  "page_end": 143,
+  "section": "Depth efficiency of deep networks",
+  "text": "• But do the real-world functions we want to approximate have this property? Unknown."
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c74",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 144,
+  "page_end": 144,
+  "section": "Large structured networks",
+  "text": "• Think about images as input – might be 1M pixels • Fully connected networks not practical • Need different parts of the image to be processed similarly • no point in independently learning to recognize the same object at every possible position in the image. • Solution: process local image regions in parallel --> have weights that only operate locally, and share across image • This leads to convolutional networks • Gradually integrate information from across the image – needs multiple layers"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c75",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 145,
+  "page_end": 145,
+  "section": "Fitting and generalization",
+  "text": "• Fitting of deep models seems to be easier up to about 20 layers. • Fitting with more hidden layers becomes harder. • Generalization is better in deep networks. Figures from http://udlbook.com"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c76",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 146,
+  "page_end": 146,
+  "section": "Where are we going?",
+  "text": "• We have defined families of very flexible networks that map multiple inputs to multiple outputs • Now we need to train them • How to choose loss functions • How to find minima of the loss function • How to do this in particular for deep networks • Then we need to test them"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c77",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 147,
+  "page_end": 148,
+  "section": "Recall Logistic Regression",
+  "text": "[x1, x2, x3, …, xn] Logistic Regression probability Let us look at it through the lens of a “network” of mathematical operations."
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c78",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 149,
+  "page_end": 149,
+  "section": "Simple Classification Example",
+  "text": "• Given independent variables … • … predict who will be called for a job interview"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c79",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 149,
+  "page_end": 149,
+  "section": "Experience",
+  "text": "1.93 2 0 3.37 0.07 3 0 3.57 1.91 4 0 3.91 4.35 5 0 3.20 1.70 6 1 3.90 2.41 7 1 3.94 3.00 8 0 3.66 2.47 9 0 3.63 0.93 10 0 3.06 4.14 11 0 3.21 3.34 12 0 3.18 3.97 13 0 3.69 0.54 14 0 3.38 3.62 15 1 3.77 2.06 16 0 3.50 4.10 ... ... ... ... 25 1 3.31 3.46 26 0 3.78 0.29 27 0 3.87 1.21 28 0 4.00 0.49 29 1 3.87 2.11 We will work with this simple classification example:"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c80",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 150,
+  "page_end": 150,
+  "section": "Interview",
+  "text": "GPA 3.27 3.37 3.57 3.91 3.20 3.90 3.94 3.66"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c81",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 150,
+  "page_end": 151,
+  "section": "Experience",
+  "text": "1.93 0.07 1.91 4.35 1.70 2.41 3.00 2.47 We can estimate this logistic regression model and find values for the coefficients: 9 0 3.63 0.93 10 0 3.06 4.14 11 0 3.21 3.34 12 0 3.18 3.97 13 0 3.69 0.54 14 0 3.38 3.62 15 1 3.77 2.06 1 16 0 3.50 4.10 ... 25 ... 3.46 26 0 3.78 0.29 27 0 3.87 1.21 28 0 4.00 0.49 29 1 3.87 2.11 -5 -4 -3 -2 -1 0 1 2 3 4 5 We can re-write this formula as a network with input data flowing through two functions that have been connected"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c82",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 152,
+  "page_end": 153,
+  "section": "Logistic Regression as Neural Network",
+  "text": "Let’s make a prediction with this “network” Consider a job applicant with a GPA of 3.8 and 1.2 years of experience. .2 GPA = .2(3.8) = .76 Notice how the data flows through the network from left to right The general logistic regression model viewed through a network lens"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c83",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 154,
+  "page_end": 154,
+  "section": "Terminology",
+  "text": "• Multipliers on values from each node = coefficients = weights"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c84",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 155,
+  "page_end": 159,
+  "section": "Smart Representations of the Input Data",
+  "text": "*I am not showing the weights and biases to avoid clutter Recall the notion of learning smart representations of the input data To learn smart representations, we would like to transform the inputs one or more times before we do the prediction What is the simplest thing we can do here? To learn smart representations, we would like to transform the inputs one or more times before we do the prediction What is the simplest thing we can do here? We can insert linear functions To learn smart representations, we would like to transform the inputs one or more times before we do the prediction To learn smart representations, we would like to transform the inputs one or more times before we do the prediction"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c85",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 159,
+  "page_end": 164,
+  "section": "Smart Representations of the Input Data",
+  "text": "To learn smart representations, we would like to transform the inputs one or more times before we do the prediction To learn smart representations, we would like to transform the inputs one or more times before we do the prediction To learn smart representations, we would like to transform the inputs one or more times before we do the prediction To learn smart representations, we would like to transform the inputs one or more times before we do the prediction To learn smart representations, we would like to transform the inputs one or more times before we do the prediction We can do this repeatedly To learn smart representations, we would like to transform the inputs one or more times before we do the prediction"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c86",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 164,
+  "page_end": 165,
+  "section": "Smart Representations of the Input Data",
+  "text": "We can do this repeatedly To learn smart representations, we would like to transform the inputs one or more times before we do the prediction To learn smart representations, we would like to transform the inputs one or more times before we do the prediction"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c87",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 166,
+  "page_end": 166,
+  "section": "Before After",
+  "text": "Key Takeaway: Instead of feeding the ”raw” input to logistic regression, we feed a repeatedly transformed input"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c88",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 169,
+  "page_end": 169,
+  "section": "Aside: The “neural” connection",
+  "text": "In the brain, the dendrites of one neuron connect to the axons of others at synapses, forming a network"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c89",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 173,
+  "page_end": 174,
+  "section": "Terminology",
+  "text": "When every neuron in a layer is connected to every neuron in the next layer, it is called Dense or Fully Connected. The general logistic regression model is an NN but a simple one since it has no hidden layers"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c90",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 175,
+  "page_end": 175,
+  "section": "General Logistic Regression Model",
+  "text": "https://arxiv.org/pdf/1512.03385.pdf © Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun/arXiv. This content is excluded from our Creative Commons license. For more information, see https://ocw.mit.edu/help/faq-fair-use/. Deep Learning is just neural networks with lots and lots of hidden layers"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c91",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 177,
+  "page_end": 179,
+  "section": "Common Activation Functions",
+  "text": "Sigmoid activation function: -5 -4 -3 -2 -1 0 1 2 3 4 5 Linear activation function: -5 -4 -3 -2 -1 0 1 2 3 4 5 (“Rectified Linear Unit”)"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c92",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 181,
+  "page_end": 181,
+  "section": "Recap: Designing a DNN",
+  "text": "Hidden Layer 1 Output User chooses the # of hidden layers, # units in each layer, the activation function(s) for the hidden layers and for the output layer"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c93",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 182,
+  "page_end": 183,
+  "section": "Let’s use a DNN for our interview classifier",
+  "text": "• Recall the problem: • Two input variables (i.e., GPA and experience) • An output variable that should be between 0 and 1 User chooses the # of hidden layers, # units in each layer, the activation function(s) for the hidden layers and for the output layer User chooses the # of hidden layers, # units in each layer, the activation function(s) for the hidden layers and for the output layer • Recall the problem: • Two input variables (i.e., GPA and experience) • An output variable that should be between 0 and 1"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c94",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 183,
+  "page_end": 184,
+  "section": "• We will use one hidden layer with 3 neurons (ReLU)",
+  "text": "• Since the output is constrained to be in (0,1), we will use the sigmoid for the output layer Input Layer Hidden layer Output How many parameters (i.e., weights and biases) does this network have?"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c95",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 185,
+  "page_end": 186,
+  "section": "Let’s practice setting up a simple NN",
+  "text": "Input Layer Hidden layer Output How many parameters (i.e., weights and biases) does this network have? 13 Input Layer Hidden layer Output Let’s assume that we have trained* this network on data and have found these values for the parameters *details in next classes"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c96",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 187,
+  "page_end": 187,
+  "section": "Training the Network",
+  "text": "max( 0 , -0.3 + 0.5x1+ 0.1x2) = a1 max( 0 , 0.2 – 0.1x1+ 0.3x2) = a2 max( 0 , 0.5 + 0.2x1– 0.1x2) =a3"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c97",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 188,
+  "page_end": 190,
+  "section": "Predicting with the NN",
+  "text": "• Recall a1, a2, and a3 are the output of the hidden layernodes • Output of output layer node: • Top node: max(0, -0.3 + 0.5*2.3 + 0.1*10.2) = 1.87 = a1 • Middle node: max(0, 0.2 – 0.1*2.3 + 0.3*10.2) = 3.03 = a2 • Bottom node: max(0, 0.5 + 0.2*2.3 - 0.1*10.2) = 0 = a3 Output of output layer node:"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c98",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 193,
+  "page_end": 193,
+  "section": "from before",
+  "text": "y is a much more complex function of its inputs x1 and x2 compared to (say) and it can capture more complex relationships between x and y. y = 1 1+ e-(0.4+0.2x1+0.5x2) Note the complexity of even this simple network compared to the logistic regression model"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c99",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 194,
+  "page_end": 194,
+  "section": "Hidden Layers",
+  "text": "• This is a feedforward (or vanilla) neural network • In general, the arrangement of neurons into layers, the activation functions, and the connections between layers are referred to as the network’s architecture"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c100",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 195,
+  "page_end": 195,
+  "section": "Summary: Designing a DNN",
+  "text": "Hidden Layer 1 Output User chooses the # of hidden layers, # units in each layer, the activation function(s) for the hidden layers and for the output layer"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c101",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 196,
+  "page_end": 196,
+  "section": "Recap: Designing a DNN",
+  "text": "Hidden Layer 2 Input Layer User chooses the # of hidden layers, # units in each layer, the activation function(s) for the hidden layers and for the output layer"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c102",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 197,
+  "page_end": 197,
+  "section": "Loss Functions",
+  "text": "• A “loss function” is a function that quantifies the error in a model’s prediction. • If the predictions are close to the actual values, the “loss” would be small. • A perfect model would have a loss of zero. • In linear regression, you will recall that we quantify this error using ”sum of squared errors”. So, “sum of squared errors” is the loss function used in linear regression • The loss function we chose must be matched well with the kind of output that comes out of the model. • More details in the next classes Actual value of ith datapoint Predicted value of ith datapoint"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c103",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 198,
+  "page_end": 198,
+  "section": "Minimizing Los functions",
+  "text": "• Loss functions are just a particular kind of function so we will first consider the general problem of minimizing an arbitrary function • After we develop some intuition about how to do this, we will return to the specific task of minimizing a loss function"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c104",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 199,
+  "page_end": 202,
+  "section": "Minimizing a single-variable function",
+  "text": "Let’s say we want to minimize the function: How can we go about this? https://kenndanielso.github.io/mlrefined/blog_posts/6_First_order_methods/6_4_Gradient_descent.html Let’s say we want to minimize the function: Can we use its derivative? https://kenndanielso.github.io/mlrefined/blog_posts/6_First_order_methods/6_4_Gradient_descent.html Let’s say we want to minimize the function: What does the derivative at a point tell us? https://kenndanielso.github.io/mlrefined/blog_posts/6_First_order_methods/6_4_Gradient_descent.html Let’s say we want to minimize the function: What does the derivative at a point tell us? The derivative (or slope) tells us the change in g(w) for a small increase in w https://kenndanielso.github.io/mlrefined/blog_posts/6_First_order_methods/6_4_Gradient_descent.html"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c105",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 203,
+  "page_end": 205,
+  "section": "The value of knowing the derivative",
+  "text": "https://kenndanielso.github.io/mlrefined/blog_posts/6_First_order_methods/6_4_Gradient_descent.html https://kenndanielso.github.io/mlrefined/blog_posts/6_First_order_methods/6_4_Gradient_descent.html https://kenndanielso.github.io/mlrefined/blog_posts/6_First_order_methods/6_4_Gradient_descent.html"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c106",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 206,
+  "page_end": 210,
+  "section": "This suggests an algorithm for minimizing g(w)",
+  "text": "1. Start with some point w 1. Start with some point w 2. Calculate the derivative (i.e., slope) of g(w) at w 1. Start with some point w 2. Calculate the derivative (i.e., slope) of g(w) at w 1. Start with some point w 2. Calculate the derivative (i.e., slope) of g(w) at w If you have reached max iterations or run out of time, stop. Else, go to 3. 1. Start with some point w 2. Calculate the derivative (i.e., slope) of g(w) at w"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c107",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 211,
+  "page_end": 211,
+  "section": "This is Gradient Descent!",
+  "text": "1. Start with some point w 2. Calculate the derivative (i.e., slope) of g(w) at w This can be written compactly as"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c108",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 211,
+  "page_end": 211,
+  "section": "𝑑𝑤",
+  "text": "If you have reached max iterations or run out of time, stop. Else, go to 3."
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c109",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 212,
+  "page_end": 212,
+  "section": "Cauchy!",
+  "text": "Cauchy, A. (1847). Methode generale pour la res- olu>on des systemes d’equa>ons simultanees. Comptes Rendus de l’Académie des Sciences, 25. 91 Lithograph of Augustin-Louis Cauchy is in the public domain. Source: WikimediaCommons. https://en.wikipedia.org/wiki/Augustin-Louis_Cauchy"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c110",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 214,
+  "page_end": 214,
+  "section": "𝑑𝑤",
+  "text": "https://kenndanielso.github.io/mlrefined/blog_posts/6_First_order_methods/6_4_Gradient_descent.html"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c111",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 215,
+  "page_end": 216,
+  "section": "Gradient Descent in action",
+  "text": "https://kenndanielso.github.io/mlrefined/blog_posts/6_First_order_methods/6_4_Gradient_descent.html We will start at 𝑤= 2.5, set 𝛼= 1 and run the algorithm. In a few iterations, it finds the minimum. 2 2 𝑔𝑤1, 𝑤2 = 𝑤1 + 𝑤2 + 2 We can calculate the partial derivative of 𝑔𝑤1,𝑤2 https://kenndanielso.github.io/mlrefined/blog_posts/6_First_order_methods/6_4_Gradient_descent.html How should we interpret this?"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c112",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 217,
+  "page_end": 219,
+  "section": "Minimizing a multi-variable function",
+  "text": "2 2 𝑔𝑤1, 𝑤2 = 𝑤1 + 𝑤2 + 2 https://kenndanielso.github.io/mlrefined/blog_posts/6_First_order_methods/6_4_Gradient_descent.html The first number is the change in g(w) for a small increase in w1, with w2 kept unchanged. The second number is the change in g(w) for a small increase in w2, with w1 keptunchanged 2 2 𝑔𝑤1, 𝑤2 = 𝑤1 + 𝑤2 + 2 https://kenndanielso.github.io/mlrefined/blog_posts/6_First_order_methods/6_4_Gradient_descent.html https://kenndanielso.github.io/mlrefined/blog_posts/6_First_order_methods/6_4_Gradient_descent.html We can simply do gradient descent on each coordinate by using the corresponding partial derivative. This whole thing can be summarized compactly as:"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__c113",
+  "type": "text",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 220,
+  "page_end": 220,
+  "section": "Gradient Descent in two dimensions",
+  "text": "https://kenndanielso.github.io/mlrefined/blog_posts/6_First_order_methods/6_4_Gradient_descent.html Gradient descent figures © Jeremy Watt/neonwatty on GitHub. All rights reserved. This content is excluded from our Creative Commons license. For more information, see https://ocw.mit.edu/help/faq-fair-use. GD may stop near a local minimum (not necessarily a global minimum) or a saddle point but we don’t worry about this in practice."
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__t0_0",
+  "type": "table",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 27,
+  "page_end": 27,
+  "section": "Neuron in Deep Learning",
+  "text": "Table:\n|  |  |  |  |  |  |\n|---|---|---|---|---|---|\n|  | Aspect |  | Perceptron (SLP) | Neuron (MLP) |  |\n|  | Problem solvability |  | Solves only linear separable problems (e.g., AND) | Solves both linear and non-linear problems (e.g., XOR) |  |\n|  | Complexity |  | Simple, handles linearly separable problems | Complex, handles non-linearly, multidimensional problems |  |\n|  | Meaning |  | Specific early model of neuron | General unit in neural networks |  |\n|  | Architecture |  | Single-layer only (one input layer, one output layer, non hidden layer) | Can be part of deep networks: input, hidden and output layers |  |\n|  | Flexibility |  | Very limited | Very flexible |  |\n|  | output |  | Binary (0 or 1) | Continuous for regression or multiclass (depend on the activation function |  |\n|  | Activation function |  | Step function | Any non-linear function (e.g., sigmoid, tanh, SoftMax, etc.) |  |\n|  | Layers |  | Single layer(original perceptron) | Multi-layers(input layer, hidden layers and output layer) |  |\n|  | Learning Algorithm |  | Basic learning rule for linear problems (no propagation) | Using gradient descent with propagation |  |\n|  |  |  |  |  |  |\n|  | Use case |  | Simple binary classification | Classification, regression and various complex deep learning tasks |  |"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__t1_0",
+  "type": "table",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 150,
+  "page_end": 150,
+  "section": "Experience",
+  "text": "Table:\n|  |  |  | 0. 5 |  |  |  |  |  |\n|---|---|---|---|---|---|---|---|---|\n|  |  |  | 0 |  |  |  |  |  |"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__t2_0",
+  "type": "table",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 164,
+  "page_end": 164,
+  "section": "Smart Representations of the Input Data",
+  "text": "Table:\n| + + + |  | + + + |\n|---|---|---|\n|  |  |  |\n|  |  |  |\n|  |  |  |"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__t3_0",
+  "type": "table",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 165,
+  "page_end": 165,
+  "section": "Smart Representations of the Input Data",
+  "text": "Table:\n| + + |  | + + |\n|---|---|---|\n|  |  |  |\n|  |  |  |\n| + |  | + |"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__t4_0",
+  "type": "table",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 177,
+  "page_end": 177,
+  "section": "Common Activation Functions",
+  "text": "Table:\n|  |  | 0.5 |  |  |  |  |\n|---|---|---|---|---|---|---|\n|  |  | 0 |  |  |  |  |"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__t5_0",
+  "type": "table",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 178,
+  "page_end": 178,
+  "section": "Common Activation Functions",
+  "text": "Table:\n|  |  |  |  | 4 |  |  |  |  |  |\n|---|---|---|---|---|---|---|---|---|---|\n|  |  |  |  | 3 |  |  |  |  |  |\n|  |  |  |  | 2 |  |  |  |  |  |\n|  |  |  |  | 1 |  |  |  |  |  |\n|  |  |  |  | 0 |  |  |  |  |  |\n| 5 - | 4 - | 3 - | 2 - | 1 -1 0 |  | 1 | 2 | 3 | 4 |\n|  |  |  |  | -2 |  |  |  |  |  |\n|  |  |  |  | -3 |  |  |  |  |  |\n|  |  |  |  | -4 |  |  |  |  |  |\n|  |  |  |  | -5 |  |  |  |  |  |"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__t6_0",
+  "type": "table",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 179,
+  "page_end": 179,
+  "section": "Common Activation Functions",
+  "text": "Table:\n|  |  |  |  | 4 |  |  |  |  |  |\n|---|---|---|---|---|---|---|---|---|---|\n|  |  |  |  | 3 |  |  |  |  |  |\n|  |  |  |  | 2 |  |  |  |  |  |\n|  |  |  |  | 1 |  |  |  |  |  |\n|  |  |  |  | 0 |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__t7_0",
+  "type": "table",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 203,
+  "page_end": 203,
+  "section": "The value of knowing the derivative",
+  "text": "Table:\n| If the derivative at a point w is … | What it means |\n|---|---|\n| Positive | Increasing w slightly will increase g(w) |"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__t8_0",
+  "type": "table",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 204,
+  "page_end": 204,
+  "section": "The value of knowing the derivative",
+  "text": "Table:\n| If the derivative at a point w is … | What it means |\n|---|---|\n| Positive | Increasing w slightly will increase g(w) |\n| Negative | Increasing w slightly will decrease g(w) |"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__t9_0",
+  "type": "table",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 205,
+  "page_end": 205,
+  "section": "The value of knowing the derivative",
+  "text": "Table:\n| If the derivative at a point w is … | What it means |\n|---|---|\n| Positive | Increasing w slightly will increase g(w) |\n| Negative | Increasing w slightly will decrease g(w) |\n| ~0 | Changing w slightly won’t change g(w) |"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__t10_0",
+  "type": "table",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 208,
+  "page_end": 208,
+  "section": "This suggests an algorithm for minimizing g(w)",
+  "text": "Table:\n| If the derivative is … | What it means | Since we want to minimize loss, do this … |\n|---|---|---|\n| Positive | Increasing w will increase the loss function | w slightly |\n| Negative | Increasing w will decrease the loss function | w slightly |\n| ~0 | Changing w won’t change the loss function |  |"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__t11_0",
+  "type": "table",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 209,
+  "page_end": 209,
+  "section": "This suggests an algorithm for minimizing g(w)",
+  "text": "Table:\n| If the derivative is … | What it means | Since we want to minimize loss, do this … |\n|---|---|---|\n| Positive | Increasing w will increase the loss function | Reduce w slightly |\n| Negative | Increasing w will decrease the loss function | Increase w slightly |\n| ~0 | Changing w won’t change the loss function | Stop |"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__t12_0",
+  "type": "table",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 210,
+  "page_end": 210,
+  "section": "This suggests an algorithm for minimizing g(w)",
+  "text": "Table:\n| If the derivative is … | What it means | Since we want to minimize loss, do this … |\n|---|---|---|\n| Positive | Increasing w will increase the loss function | Reduce w slightly |\n| Negative | Increasing w will decrease the loss function | Increase w slightly |\n| ~0 | Changing w won’t change the loss function | Stop |"
+ },
+ {
+  "id": "Perceptron_and_multi-layer_perceptron_MLP__t13_0",
+  "type": "table",
+  "source": "Perceptron and multi-layer perceptron (MLP).pdf",
+  "page_start": 211,
+  "page_end": 211,
+  "section": "𝑑𝑤",
+  "text": "Table:\n| If thederivative is … | What it means | Since we want to minimizeloss, do this … |\n|---|---|---|\n| Positive | Increasing w will increasethe loss function | Reduce w slightly |\n| Negative | Increasing w will decreasethe loss function | Increase w slightly |\n| ~0 | Changing w won’t changethe loss function | Stop |"
+ }
+]
